@@ -2,9 +2,6 @@ name: tp26
 
 x-book: &book
   image: tp26-book:local
-  build:
-    context: .
-    dockerfile: book-service/Dockerfile
   environment:
     SPRING_PROFILES_ACTIVE: docker
     MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
@@ -55,6 +52,9 @@ services:
 
   book-service-1:
     <<: *book
+    build:
+      context: .
+      dockerfile: book-service/Dockerfile
     ports:
       - "8081:8081"
 
